@@ -1,0 +1,16 @@
+# Build artifacts
+demo-native-mc
+*.o
+*.d
+
+# Runtime output
+data.out
+
+
+# Extracted BPPLIB instances
+inputs/instances/bpplib/
+
+.DS_Store
+.claude/
+*.swp
+*~
