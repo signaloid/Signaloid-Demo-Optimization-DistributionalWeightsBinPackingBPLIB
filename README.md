@@ -9,7 +9,7 @@ Combinatorial optimization problems, starting with bin packing, mapped to an Isi
 
 NP-hard problems such as bin packing, Max-Cut and portfolio optimization can be written as a Quadratic Unconstrained Binary Optimization (QUBO) problem, and so as the minimization of an Ising Hamiltonian [1, 6, 11]. Ising machines and annealers search for the minimum iteratively [1, 3].
 
-This application takes a different route. Each spin is a distribution over $\{-1, +1\}$, so a single evaluation of the Hamiltonian gives the energy of every spin configuration at once. `UxHwDoubleArgmin` then returns the minimum energy and the spin configuration that reaches it [15, 16].
+This application takes a different route. Each spin is a distribution over $\lbrace -1, +1 \rbrace$, so a single evaluation of the Hamiltonian gives the energy of every spin configuration at once. `UxHwDoubleArgmin` then returns the minimum energy and the spin configuration that reaches it [15, 16].
 
 ### Features
 
@@ -146,9 +146,9 @@ The Ising Hamiltonian is
 H = offset + sum_i h_i * s_i + sum_{i<j} J_ij * s_i * s_j
 ```
 
-where the spins $s_i \in \{-1, +1\}$ are the decision variables, $J_{ij}$ are the couplings and $h_i$ the biases. The goal is the spin configuration that minimizes $H$. Finding it is NP-hard in general [7].
+where the spins $s_i \in \lbrace -1, +1 \rbrace$ are the decision variables, $J_{ij}$ are the couplings and $h_i$ the biases. The goal is the spin configuration that minimizes $H$. Finding it is NP-hard in general [7].
 
-A QUBO problem uses binary variables $x_i \in \{0, 1\}$ and minimizes $E(x) = \sum_{i,j} Q_{ij} x_i x_j$. The substitution $s_i = 2 x_i - 1$ turns a QUBO into an Ising model [11].
+A QUBO problem uses binary variables $x_i \in \lbrace 0, 1 \rbrace$ and minimizes $E(x) = \sum_{i,j} Q_{ij} x_i x_j$. The substitution $s_i = 2 x_i - 1$ turns a QUBO into an Ising model [11].
 
 ### Bin packing
 
@@ -172,7 +172,7 @@ A generic QUBO instance gives the matrix $Q$ directly. The two portfolio optimiz
 
 ### Distributional approach
 
-The UxHw solver gives every spin the distribution $\{-1, +1\}$ with `UxHwDoubleDistFromSamples()` and evaluates the Hamiltonian once. The result is the distribution of the energy over all spin configurations. `UxHwDoubleArgmin()` returns the minimum energy and the spin configuration that reaches it [15, 16].
+The UxHw solver gives every spin the distribution $\lbrace -1, +1 \rbrace$ with `UxHwDoubleDistFromSamples()` and evaluates the Hamiltonian once. The result is the distribution of the energy over all spin configurations. `UxHwDoubleArgmin()` returns the minimum energy and the spin configuration that reaches it [15, 16].
 
 ### V-score
 
